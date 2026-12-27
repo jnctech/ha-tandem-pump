@@ -18,7 +18,7 @@
               {
                 "name": "Default",
                 "idp": 0,
-                "tDependentSegs": [
+                "timeDependentSegments": [
                   {
                     "startTime": 0,
                     "basalRate": 1200,
@@ -340,7 +340,7 @@
       "profile",
       "idp",
       "name",
-      "tDependentSegs",
+      "timeDependentSegments",
       "startTime",
       "basalRate",
       "isf",

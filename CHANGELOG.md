@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   cannula fills, so the sensor fell back to the last cartridge change, which is wrong whenever a
   cartridge is changed without a site change. It now shows a time only from a real cannula-fill
   event and is otherwise unavailable. Use *Last cartridge change* for the cartridge time (#111).
+- **Active basal profile shows its schedule again.** Tandem Source renamed the profile's segment
+  list from `tDependentSegs` to `timeDependentSegments`, so the `schedule` attribute was always
+  empty. Both names are now read.
 
 ## [2.3.0-rc.7] - 2026-10-15 (pre-release)
 

@@ -281,8 +281,18 @@ class TestPumpSettingsMissing:
 
         assert coordinator.data[TANDEM_SENSOR_KEY_ACTIVE_PROFILE] is UNAVAILABLE
 
+    async def test_schedule_from_old_segment_name(self, hass: HomeAssistant, mock_tandem_recent_data):
+        """Test that the schedule is still read under its old name, tDependentSegs."""
+        data = copy.deepcopy(mock_tandem_recent_data)
+        for profile in data["pump_metadata"]["lastUpload"]["settings"]["profiles"]["profile"]:
+            profile["tDependentSegs"] = profile.pop("timeDependentSegments")
+        coordinator = await _setup_coordinator(hass, data)
+
+        schedule = coordinator.data[TANDEM_SENSOR_KEY_ACTIVE_PROFILE_ATTRS]["schedule"]
+        assert [(seg["time"], seg["basal_rate"]) for seg in schedule] == [("00:00", 1.2), ("08:00", 0.8)]
+
     async def test_empty_segments_filtered(self, hass: HomeAssistant):
-        """Test that empty (zeroed) tDependentSegs slots are filtered out."""
+        """Test that empty (zeroed) timeDependentSegments slots are filtered out."""
         data = {
             "pump_metadata": {
                 "serialNumber": "12345678",
@@ -300,7 +310,7 @@ class TestPumpSettingsMissing:
                                     "idp": 0,
                                     "insulinDuration": 300,
                                     "carbEntry": 1,
-                                    "tDependentSegs": [
+                                    "timeDependentSegments": [
                                         {
                                             "startTime": 0,
                                             "basalRate": 1000,

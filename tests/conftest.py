@@ -96,7 +96,7 @@ def mock_tandem_recent_data() -> dict[str, Any]:
                                 "idp": 0,
                                 "insulinDuration": 300,
                                 "carbEntry": 1,
-                                "tDependentSegs": [
+                                "timeDependentSegments": [
                                     {
                                         "startTime": 0,
                                         "basalRate": 1200,
@@ -118,7 +118,7 @@ def mock_tandem_recent_data() -> dict[str, Any]:
                                 "idp": 1,
                                 "insulinDuration": 300,
                                 "carbEntry": 1,
-                                "tDependentSegs": [
+                                "timeDependentSegments": [
                                     {
                                         "startTime": 0,
                                         "basalRate": 600,

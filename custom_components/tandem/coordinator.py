@@ -2482,7 +2482,8 @@ class TandemCoordinator(DataUpdateCoordinator):
                 data[TANDEM_SENSOR_KEY_ACTIVE_PROFILE] = active_profile.get("name", "Unknown")
 
                 # Build profile attributes: schedule segments, insulin duration
-                segments = active_profile.get("tDependentSegs") or []
+                # BFF renamed tDependentSegs → timeDependentSegments.
+                segments = active_profile.get("timeDependentSegments") or active_profile.get("tDependentSegs") or []
                 schedule: list[dict[str, Any]] = []
                 for seg in segments:
                     rate = seg.get("basalRate", 0)
